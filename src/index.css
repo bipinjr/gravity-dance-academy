@@ -1,60 +1,104 @@
 @import "tailwindcss";
 
-/* Design plan — taken from the Gravity logo: black stage, foil gold, signboard red as a rare accent.
-   stage #0A0907 · raised #16130E · gold #E3B04B · gold-hi #F7D98B · gold-lo #9C7424 · chalk #F4F1EA · signal red #E0313A
-   Type: Bricolage Grotesque (display + body), Great Vibes (logo-style script accents only). */
+/* Design plan. Minimal: white page, one font, gold as the only accent.
+   Slate comes from the studio walls, gold from the logo and the floor lights.
+   floor #EDF0F2, ink #1E262D, mute #56626C, line #CFD6DB, gold #EDB83D (fills), gold-ink #7F5A00 (gold on white).
+   One big moment: the headline drops on to the stage photo. Everything else only moves when you touch it. */
 @theme {
-  --color-stage: #0a0907;
-  --color-raised: #16130e;
-  --color-line: #2a241a;
-  --color-gold: #e3b04b;
-  --color-gold-hi: #f7d98b;
-  --color-gold-lo: #9c7424;
-  --color-chalk: #f4f1ea;
-  --color-mute: #b4ab9a;
-  --color-signal: #e0313a;
+  --color-floor: #edf0f2;
+  --color-ink: #1e262d;
+  --color-mute: #56626c;
+  --color-line: #cfd6db;
+  --color-gold: #edb83d;
+  --color-gold-ink: #7f5a00;
+  --color-error: #b3261e;
   --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-script: "Great Vibes", cursive;
+  /* a real spring curve, so presses settle instead of stopping dead */
+  --ease-spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+  --ease-glide: cubic-bezier(.2, .8, .2, 1);
 }
 
-html { scroll-behavior: smooth; background: var(--color-stage); }
-body { background: var(--color-stage); color: var(--color-chalk); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-::selection { background: var(--color-gold); color: var(--color-stage); }
-:focus-visible { outline: 2px solid var(--color-gold-hi); outline-offset: 3px; border-radius: 6px; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-gold-ink); outline-offset: 3px; border-radius: 4px; }
 
-/* Foil gold text, like the logo */
-.foil {
-  background: linear-gradient(100deg, #9c7424 0%, #f7d98b 22%, #e3b04b 40%, #fff3c4 50%, #c8902e 62%, #f7d98b 80%, #9c7424 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: foil 6s linear infinite;
+.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
+
+/* Buttons. Square fill: a square grows from the corner until it covers the button. */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .75rem 1.5rem; border-radius: 999px; font-weight: 650; white-space: nowrap; transition: transform .5s var(--ease-spring), color .25s; }
+.btn:active { transform: scale(.96); transition-duration: .1s; }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; aspect-ratio: 1; transform: scale(0); transform-origin: left bottom; transition: transform .5s var(--ease-glide); }
+.btn-gold { background: var(--color-gold); color: var(--color-ink); }
+.btn-gold::before { background: var(--color-ink); }
+.btn-line { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.btn-line::before { background: var(--color-ink); }
+
+/* Arrow relay: one arrow leaves, the next one takes over. */
+.relay { position: relative; display: inline-block; width: 1.1em; height: 1.1em; overflow: hidden; flex: none; }
+.relay svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .45s var(--ease-glide); }
+.relay svg:last-child { transform: translateX(-115%); }
+
+/* Letter roll */
+.roll { display: inline-flex; overflow: hidden; line-height: 1.35; }
+.roll > span { display: inline-block; white-space: pre; transition: transform .4s var(--ease-glide); transition-delay: calc(var(--i) * 16ms); text-shadow: 0 1.35em 0 currentColor; }
+
+/* Closing brackets */
+.brk { position: relative; display: inline-block; }
+.brk::before, .brk::after { position: absolute; top: 0; color: var(--color-gold-ink); font-weight: 400; opacity: 0; transition: transform .5s var(--ease-spring), opacity .2s; }
+.brk::before { content: "["; right: 100%; transform: translateX(-.7em); }
+.brk::after { content: "]"; left: 100%; transform: translateX(.7em); }
+
+/* Pen underline: always a little line, redrawn by hand on touch */
+.pen { position: relative; display: inline-block; font-weight: 650; padding-bottom: .3em; }
+.pen svg { position: absolute; left: 0; bottom: 0; width: 100%; height: .45em; overflow: visible; }
+.pen path { fill: none; stroke: var(--color-gold); stroke-width: 3; stroke-linecap: round; }
+@keyframes draw { from { clip-path: inset(-100% 100% -100% 0); } to { clip-path: inset(-100% -2% -100% 0); } }
+
+/* Tracing outline: the edge of a field draws itself when you start typing */
+.trace { position: relative; }
+.trace > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.trace > svg rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); rx: 9px; fill: none; stroke: var(--color-gold-ink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .6s var(--ease-glide), opacity .15s; }
+.trace:focus-within > svg rect { stroke-dashoffset: 0; opacity: 1; }
+.field { display: block; width: 100%; min-height: 3.25rem; padding: .75rem .9rem; border-radius: 10px; background: #fff; border: 1.5px solid #86929b; font-size: 1.0625rem; color: var(--color-ink); outline: none; }
+.field[aria-invalid="true"] { border-color: var(--color-error); }
+select.field { appearance: none; padding-right: 2.75rem; }
+
+/* Lift and tilt */
+.tilt { transition: transform .6s var(--ease-spring); }
+
+/* Plus to cross */
+.plus { position: relative; width: 1.15rem; height: 1.15rem; transition: transform .5s var(--ease-spring); }
+.plus::before, .plus::after { content: ""; position: absolute; background: currentColor; border-radius: 2px; }
+.plus::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+.plus::after { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+[aria-expanded="true"] > .plus, .plus.is-cross { transform: rotate(135deg); }
+.drawer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s var(--ease-glide), visibility .4s; }
+.drawer[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+.drawer > * { overflow: hidden; min-height: 0; }
+
+/* Cursor ring: only over the photos, where it says "you can open this" */
+.ring-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 2px solid #fff; background: rgb(30 38 45 / .6); color: #fff; display: grid; place-items: center; font-size: .9rem; font-weight: 650; }
+
+dialog.box { margin: auto; padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: min(94vw, 72rem); overflow: visible; opacity: 0; transform: translateY(20px); transition: opacity .3s, transform .45s var(--ease-glide), overlay .3s allow-discrete, display .3s allow-discrete; }
+dialog.box[open] { opacity: 1; transform: none; }
+@starting-style { dialog.box[open] { opacity: 0; transform: translateY(20px); } }
+dialog.box::backdrop { background: rgb(20 26 31 / .92); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::before { transform: scale(1.02); }
+  .btn:hover { color: #fff; }
+  a:hover > .relay svg:first-child, a:hover .relay-host .relay svg:first-child { transform: translateX(115%); }
+  a:hover > .relay svg:last-child, a:hover .relay-host .relay svg:last-child { transform: none; }
+  a:hover > .roll > span { transform: translateY(-100%); }
+  a:hover .brk::before, a:hover .brk::after { opacity: 1; transform: none; }
+  .pen:hover svg { animation: draw .5s var(--ease-glide); }
 }
-@keyframes foil { to { background-position: -250% 0; } }
-
-.outline-text { color: transparent; -webkit-text-stroke: 1px rgb(227 176 75 / 0.35); }
-
-.grain::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.marquee { animation: marquee 28s linear infinite; }
-.marquee-rev { animation: marquee 34s linear infinite reverse; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-.pulse-dot { animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
-
-.placeholder-tag {
-  display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .01em;
-  color: #f7d98b; background: rgb(227 176 75 / .1); border: 1px dashed rgb(227 176 75 / .5);
-  padding: .15rem .5rem; border-radius: 999px;
-}
-
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { scrollbar-width: none; }
+a:focus-visible .brk::before, a:focus-visible .brk::after { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .foil, .marquee, .marquee-rev, .pulse-dot { animation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }

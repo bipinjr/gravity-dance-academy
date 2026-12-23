@@ -20,16 +20,19 @@ npm run build    # static output in dist/
 
 - All images live in `public/images/gravity/`. Only use photos the academy itself posted.
 - After adding/replacing a photo, run `npm run images` to make the 640px / 1280px web versions.
-- Gallery items and their placeholders are in `src/Gallery.tsx` (`ITEMS`). For a video, set `videoSrc` on a slot — it loads only when scrolled near.
-- Hero video slot: see the comment above the hero image in `src/Hero.tsx`.
+- Gallery photos are in `PHOTOS` in `src/data.ts`. All six show in the same 4:3 frame; `pos` moves the crop.
 
-## Placeholders
+## Still to fill in
 
-Search the code for `[` — every placeholder is in square brackets, e.g. `[Add batch timings]`, `[confirm styles with owner]`, `[add bio]`. Most content lives in `src/data.ts`.
+Nothing unfinished shows on the page. These stay hidden until filled in `src/data.ts`:
+
+- `BATCHES`: age ranges and exact times (until then visitors get an "Ask for timings on WhatsApp" link)
+- `SHEKAR_BIO` and `TEAM`: Shekar Master's bio, and the other teachers with portraits
+- `VIDEOS`: performance videos, shown above the photos
 
 ## Before going live (with the owner’s approval)
 
 - Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
 - Change `public/robots.txt` to allow indexing.
-- Replace every image with originals supplied by the owner, and fill or remove all placeholders.
+- Replace every image with originals supplied by the owner.
 - Remove the "Demo preview prepared by Bipin" footer line if the owner prefers.
