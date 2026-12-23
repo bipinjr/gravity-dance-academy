@@ -43,7 +43,8 @@ export default function Hero() {
           <p>For kids, teens and adults in Rajajinagar. {LANDMARK}.</p>
           <p className="mt-1"><strong className="font-semibold text-ink">{RATING} on Google</strong> from {REVIEWS} reviews.</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        {/* phones have the same two buttons in the bottom bar */}
+        <div className="hidden gap-3 md:flex">
           <a href={waLink(TRIAL_MSG)} target="_blank" rel="noopener" className="btn btn-gold"><WaIcon className="size-5" />Book a trial class<Arrow /></a>
           <a href={TEL} className="btn btn-line">Call now</a>
         </div>
