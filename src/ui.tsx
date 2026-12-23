@@ -19,7 +19,7 @@ export const Pen = ({ href, children }: { href: string; children: ReactNode }) =
   return (
     <a href={href} className="pen" {...(out ? { target: '_blank', rel: 'noopener' } : {})}>
       {children}
-      <svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M2 5C40 1 70 7 104 4s62-2 94 0" /></svg>
+      <svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden><path d="M2 5C40 1 70 7 104 4s62-2 94 0" /></svg>
     </a>
   );
 };

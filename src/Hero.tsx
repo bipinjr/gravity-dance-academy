@@ -10,8 +10,8 @@ const settled = LAND[LAND.length - 1] + FALL * 0.62;
 
 export default function Hero() {
   return (
-    <section id="top" className="wrap pt-10 md:pt-16">
-      <h1 aria-label={WORDS.join(' ')} className="max-w-[15ch] text-[clamp(2.9rem,1.1rem+7.4vw,7rem)] font-bold leading-[.95] tracking-[-.045em]">
+    <section id="top" className="wrap pt-10 md:pt-12">
+      <h1 aria-label={WORDS.join(' ')} className="max-w-[21ch] text-[clamp(2.9rem,1.4rem+5.4vw,5.75rem)] font-bold leading-[.95] tracking-[-.045em]">
         {WORDS.map((w, i) => (
           <span key={i} aria-hidden>
             <motion.span
@@ -33,7 +33,7 @@ export default function Hero() {
           sizes="(min-width: 1280px) 1216px, 100vw"
           width={1179} height={650}
           alt="Gravity students performing on a big stage under orange spotlights at Lulu Mall"
-          className="aspect-[4/3] w-full rounded-md object-cover object-[48%_70%] sm:aspect-[16/9] md:aspect-[2.1/1]"
+          className="aspect-[4/3] w-full rounded-md object-cover object-[48%_70%] sm:aspect-[16/9] md:aspect-[2.6/1] md:object-[50%_88%]"
           fetchPriority="high"
         />
       </motion.div>

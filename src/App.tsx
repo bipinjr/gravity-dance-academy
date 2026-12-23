@@ -87,7 +87,7 @@ function Classes({ pick }: { pick: (s: string) => void }) {
 
 function Masters() {
   return (
-    <section id="masters" className="bg-floor py-20 md:py-28">
+    <section id="masters" className="pb-20 md:pb-28">
       <div className="wrap grid gap-10 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-16">
         <img src="/images/gravity/shekar-portrait.webp" width={440} height={544} loading="lazy" alt="Shekar Master in a brown jacket, seated at a desk" className="w-full rounded-md object-cover" />
         <div className="self-center">
@@ -127,7 +127,7 @@ function Visit() {
       <div className="mt-6 grid gap-7 md:grid-cols-[1fr_auto] md:items-end">
         <div className="max-w-[52ch] text-lg">
           <p className="font-semibold">{LANDMARK}</p>
-          <p className="mt-1 text-mute">{ADDRESS}</p>
+          <p className="mt-1 text-mute">{ADDRESS.replace('D-Block', 'D\u2011Block')}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href={DIRECTIONS} target="_blank" rel="noopener" className="btn btn-gold">Get directions<Arrow /></a>
